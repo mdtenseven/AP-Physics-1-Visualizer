@@ -1,14 +1,14 @@
-# 🍎 Ultimate AP Physics 1 Full-Course Master Suite
+# 🍎 Ultimate AP Physics 1 & C: Mechanics Master Suite
 
 🔗 **[Click here to view the live interactive website!](https://share.streamlit.io/mdtenseven/ap-physics-1-visualizer/main/app.py)**
 
-An all-in-one interactive physics review engine built to help students visualize, calculate, and master core concepts across the AP Physics 1 curriculum. This application provides real-time dynamic charts, step-by-step algebraic derivations, and an on-demand AI study assistant.
+An all-in-one interactive physics review engine built to help students visualize, calculate, and master core concepts across the AP Physics 1 and AP Physics C: Mechanics curricula. This application provides real-time dynamic charts, step-by-step algebraic derivations, and an on-demand AI study assistant.
 
 ---
 
 ## 🚀 Features
 
-* **Dynamic Curriculum Navigation:** Structural dropdown mechanics spanning all major units (Kinematics, Dynamics, Circular Motion, Energy, Momentum, SHM, Torque, and Fluids).
+* **Dynamic Curriculum Navigation:** Course selector dropdown for **AP Physics 1** (Kinematics, Dynamics, Circular Motion, Energy, Momentum, SHM, Torque, and Fluids) and **AP Physics C: Mechanics** (Calculus Kinematics, Air Resistance & Terminal Velocity, Work by a Variable Force, and Variable Force Impulse).
 * **Live Mathematical Solvers:** Interactive sliders that recalculate system outputs (e.g., flight times, net forces, orbit fields, and periods) on the fly.
 * **Step-by-Step Derivations:** Dedicated pedagogical breakdowns explaining *how* to solve each specific problem variant using core physics principles.
 * **AI Study Buddy:** An integrated virtual chat assistant designed to clear up common conceptual hurdles and vector direction misunderstandings.
