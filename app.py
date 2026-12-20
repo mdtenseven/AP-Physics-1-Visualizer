@@ -3,47 +3,72 @@ import numpy as np
 import pandas as pd
 
 # Page Layout Setup
-st.set_page_config(page_title="AP Physics 1 Full-Course Suite", page_icon="🍎", layout="wide")
-st.title("🍎 Ultimate AP Physics 1 Full-Course Master Suite")
-st.write("An interactive review engine mapping out calculators, conceptual derivations, and AI study support across every official unit.")
+st.set_page_config(page_title="AP Physics 1 & C Study Suite", page_icon="🍎", layout="wide")
+st.title("🍎 AP Physics 1 & C: Mechanics Interactive Suite")
+st.write("Choose your course in the sidebar to explore interactive solvers, graphs, and derivations.")
+
+g = 9.8
 
 # --- SIDEBAR: DYNAMIC TWO-TIER NAVIGATION ---
 st.sidebar.header("📚 Course Curriculum Navigator")
 
-# 1. Select the Unit
-unit_choice = st.sidebar.selectbox(
-    "Select AP Physics 1 Unit",
-    [
-        "Unit 1: Kinematics",
-        "Unit 2: Dynamics",
-        "Unit 3: Circular Motion & Gravitation",
-        "Unit 4: Energy",
-        "Unit 5: Momentum",
-        "Unit 6: Simple Harmonic Motion",
-        "Unit 7: Torque & Rotational Motion",
-        "Unit 8: Properties of Fluids"
-    ]
+# 0. Select the Course
+course = st.sidebar.selectbox(
+    "Choose Your Course",
+    ["AP Physics 1", "AP Physics C: Mechanics"]
 )
+
+# 1. Select the Unit (changes based on course)
+if course == "AP Physics 1":
+    unit_choice = st.sidebar.selectbox(
+        "Select AP Physics 1 Unit",
+        [
+            "Unit 1: Kinematics",
+            "Unit 2: Dynamics",
+            "Unit 3: Circular Motion & Gravitation",
+            "Unit 4: Energy",
+            "Unit 5: Momentum",
+            "Unit 6: Simple Harmonic Motion",
+            "Unit 7: Torque & Rotational Motion",
+            "Unit 8: Properties of Fluids"
+        ]
+    )
+else:
+    unit_choice = st.sidebar.selectbox(
+        "Select AP Physics C Unit",
+        [
+            "AP Physics C - Unit 1: Kinematics (Calculus)",
+            "AP Physics C - Unit 2: Force & Translational Dynamics",
+            "AP Physics C - Unit 3: Work, Energy, & Power",
+            "AP Physics C - Unit 4: Linear Momentum"
+        ]
+    )
 
 # 2. Dynamically update topics based on chosen unit
 if unit_choice == "Unit 1: Kinematics":
-    topic = st.sidebar.selectbox("Select Topic Challenge", ["1D Motion: Freefall & Acceleration", "2D Motion: Projectile Trajectories"])
+    topic = st.sidebar.selectbox("Select Topic Challenge", ["1D Motion: Freefall & Acceleration"]) # <-- keep your exact AP Physics 1 lists here!
 elif unit_choice == "Unit 2: Dynamics":
-    topic = st.sidebar.selectbox("Select Topic Challenge", ["Newton's Second Law ($F=ma$)", "Inclined Planes with Friction", "Atwood Systems (Connected Masses)"])
+    topic = st.sidebar.selectbox("Select Topic Challenge", ["Newton's Second Law ($F=ma$)"])
 elif unit_choice == "Unit 3: Circular Motion & Gravitation":
-    topic = st.sidebar.selectbox("Select Topic Challenge", ["Centripetal Acceleration & Forces", "Newton's Law of Universal Gravitation"])
+    topic = st.sidebar.selectbox("Select Topic Challenge", ["Centripetal Acceleration & Force"])
 elif unit_choice == "Unit 4: Energy":
-    topic = st.sidebar.selectbox("Select Topic Challenge", ["Conservation of Mechanical Energy", "Work-Energy Theorem & Power"])
+    topic = st.sidebar.selectbox("Select Topic Challenge", ["Conservation of Mechanical Energy"])
 elif unit_choice == "Unit 5: Momentum":
-    topic = st.sidebar.selectbox("Select Topic Challenge", ["Impulse & Force-Time Graphs", "Collisions: Elastic vs. Inelastic"])
+    topic = st.sidebar.selectbox("Select Topic Challenge", ["Impulse & Force-Time Graphs"])
 elif unit_choice == "Unit 6: Simple Harmonic Motion":
-    topic = st.sidebar.selectbox("Select Topic Challenge", ["Mass-Spring Oscillators", "Simple Pendulum Periodicity"])
+    topic = st.sidebar.selectbox("Select Topic Challenge", ["Mass-Spring Oscillators"])
 elif unit_choice == "Unit 7: Torque & Rotational Motion":
-    topic = st.sidebar.selectbox("Select Topic Challenge", ["Torque & Rotational Equilibrium", "Rotational Inertia & Angular Momentum"])
+    topic = st.sidebar.selectbox("Select Topic Challenge", ["Torque & Rotational Equilibrium"])
 elif unit_choice == "Unit 8: Properties of Fluids":
-    topic = st.sidebar.selectbox("Select Topic Challenge", ["Hydrostatic Pressure", "Buoyancy & Archimedes' Principle"])
-
-g = 9.8  # Acceleration due to gravity on Earth
+    topic = st.sidebar.selectbox("Select Topic Challenge", ["Hydrostatic Pressure", "Buoyancy"])
+elif unit_choice == "AP Physics C - Unit 1: Kinematics (Calculus)":
+    topic = st.sidebar.selectbox("Select Topic Challenge", ["Derivatives & Integrals of Motion"])
+elif unit_choice == "AP Physics C - Unit 2: Force & Translational Dynamics":
+    topic = st.sidebar.selectbox("Select Topic Challenge", ["Air Resistance & Terminal Velocity"])
+elif unit_choice == "AP Physics C - Unit 3: Work, Energy, & Power":
+    topic = st.sidebar.selectbox("Select Topic Challenge", ["Work Done by a Variable Force"])
+elif unit_choice == "AP Physics C - Unit 4: Linear Momentum":
+    topic = st.sidebar.selectbox("Select Topic Challenge", ["Variable Force Impulse (Integration)"])
 
 # ==========================================================
 # UNIT 1: KINEMATICS
@@ -302,7 +327,95 @@ elif topic == "Buoyancy & Archimedes' Principle":
     
     st.success("📝 **How to Solve it Properly:**")
     st.write("1. **Archimedes' Golden Law:** Buoyant force equals the weight of the fluid pushed out of the way: $F_B = \\rho_{fluid}V_{submerged}g$.")
+# ==========================================================
+# AP PHYSICS C: MECHANICS (UNITS 1–4)
+# ==========================================================
+elif topic == "Derivatives & Integrals of Motion":
+    st.subheader("📈 AP Physics C Unit 1: Calculus Kinematics")
+    st.write("Model position $x(t) = A t^3 + B t^2 + C t$, then find velocity $v(t) = \\frac{dx}{dt}$ and acceleration $a(t) = \\frac{dv}{dt}$.")
+    
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        A = st.slider("Cubic coefficient ($A$)", -2.0, 2.0, 0.5)
+    with col2:
+        B = st.slider("Quadratic coefficient ($B$)", -5.0, 5.0, -2.0)
+    with col3:
+        C = st.slider("Linear coefficient ($C$)", -10.0, 10.0, 4.0)
+        
+    t = np.linspace(0, 5, 100)
+    x = A * t**3 + B * t**2 + C * t
+    v = 3 * A * t**2 + 2 * B * t + C
+    a = 6 * A * t + 2 * B
+    
+    st.line_chart(pd.DataFrame({"Position x(t)": x, "Velocity v(t)": v, "Acceleration a(t)": a}, index=t))
+    st.success("📝 **How to Solve it Properly:**")
+    st.write("1. Take the power-rule derivative of position to get velocity: $v(t) = 3At^2 + 2Bt + C$.")
+    st.write("2. Differentiate velocity to get acceleration: $a(t) = 6At + 2B$.")
 
+elif topic == "Air Resistance & Terminal Velocity":
+    st.subheader("🪂 AP Physics C Unit 2: Linear Drag ($F_d = -bv$)")
+    st.write("Solve the differential equation $m\\frac{dv}{dt} = mg - bv$ for an object falling with linear air resistance.")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        m_drag = st.slider("Mass ($m$) in kg", 1.0, 50.0, 10.0)
+    with col2:
+        b = st.slider("Drag Coefficient ($b$) in kg/s", 0.5, 20.0, 4.0)
+        
+    v_term = (m_drag * g) / b
+    tau = m_drag / b
+    t = np.linspace(0, 5 * tau, 100)
+    v_t = v_term * (1 - np.exp(-t / tau))
+    
+    c1, c2 = st.columns(2)
+    c1.metric("Terminal Velocity ($v_T = mg/b$)", f"{v_term:.2f} m/s")
+    c2.metric("Time Constant ($\\tau = m/b$)", f"{tau:.2f} s")
+    st.line_chart(pd.DataFrame({"Velocity v(t) (m/s)": v_t}, index=t))
+    
+    st.success("📝 **How to Solve it Properly:**")
+    st.write("1. At terminal velocity, net force is zero ($mg - bv_T = 0$), so $v_T = \\frac{mg}{b}$.")
+    st.write("2. Separating variables and integrating yields $v(t) = \\frac{mg}{b}(1 - e^{-\\frac{b}{m}t})$.")
+
+elif topic == "Work Done by a Variable Force":
+    st.subheader("⚡ AP Physics C Unit 3: Variable Force Work ($W = \\int F(x)\\,dx$)")
+    st.write("Calculate work for a position-dependent force $F(x) = k_1 x^2 + k_2 x$ from $x = 0$ to $x_f$.")
+    
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        k1 = st.slider("Quadratic term ($k_1$)", -5.0, 5.0, 2.0)
+    with col2:
+        k2 = st.slider("Linear term ($k_2$)", -10.0, 10.0, 3.0)
+    with col3:
+        x_f = st.slider("Final Position ($x_f$) in meters", 1.0, 10.0, 4.0)
+        
+    work = (k1 / 3) * (x_f**3) + (k2 / 2) * (x_f**2)
+    st.metric("Total Work Done ($W$)", f"{work:.2f} Joules")
+    
+    x_arr = np.linspace(0, x_f, 100)
+    f_arr = k1 * x_arr**2 + k2 * x_arr
+    st.line_chart(pd.DataFrame({"Force F(x) (N)": f_arr}, index=x_arr))
+    
+    st.success("📝 **How to Solve it Properly:**")
+    st.write("1. Integrate $F(x)$ from $0$ to $x_f$: $W = \\int_0^{x_f} (k_1 x^2 + k_2 x)\\,dx = \\frac{k_1}{3}x_f^3 + \\frac{k_2}{2}x_f^2$.")
+
+elif topic == "Variable Force Impulse (Integration)":
+    st.subheader("💥 AP Physics C Unit 4: Impulse ($J = \\int F(t)\\,dt$)")
+    st.write("Calculate impulse delivered by a triangular/quadratic pulse $F(t) = F_{max}\\sin\\left(\\frac{\\pi t}{T}\\right)$ over duration $T$.")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        F_max = st.slider("Peak Force ($F_{max}$) in N", 10.0, 500.0, 150.0)
+    with col2:
+        T_dur = st.slider("Pulse Duration ($T$) in s", 0.1, 2.0, 0.5)
+        
+    impulse = (2 * F_max * T_dur) / np.pi
+    st.metric("Total Impulse ($J = \\Delta p$)", f"{impulse:.2f} N·s")
+        
+    t_arr = np.linspace(0, T_dur, 100)
+    f_arr = F_max * np.sin(np.pi * t_arr / T_dur)
+    st.line_chart(pd.DataFrame({"Force F(t) (N)": f_arr}, index=t_arr))
+    st.success("📝 **How to Solve it Properly:**")
+    st.write("1. Impulse equals the area under the force-time curve: $J = \\int_0^T F_{max}\\sin\\left(\\frac{\\pi t}{T}\\right)dt = \\frac{2 F_{max} T}{\\pi}$.")
 # ==========================================================
 # CHAT BOX / STUDY BUDDY SECTION
 # ==========================================================
